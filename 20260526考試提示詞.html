@@ -1,214 +1,285 @@
-import os
-
-# Define the HTML content with CSS styling suitable for high-quality PDF rendering via WeasyPrint
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <title>AI 證照備考高效提示詞系統</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-        @page {
-            size: A4;
-            margin: 20mm 15mm;
-            background-color: #f4f7f6;
-            @bottom-right {
-                content: counter(page);
-                font-size: 9pt;
-                font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-                color: #8c969e;
-            }
-        }
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'PingFang TC', 'Microsoft JhengHei', Arial, sans-serif;
-            color: #2c3e50;
-            line-height: 1.6;
-            font-size: 10.5pt;
-        }
-        
-        /* Header Banner Style */
-        .header-banner {
-            background-color: #1a365d;
-            color: #ffffff;
-            margin: -20mm -15mm 25px -15mm;
-            padding: 30px 15mm;
-            border-bottom: 5px solid #319795;
-        }
-        .header-banner h1 {
-            margin: 0 0 8px 0;
-            font-size: 20pt;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-        .header-banner p {
-            margin: 0;
-            font-size: 11pt;
-            color: #cbd5e0;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 證照備考高效提示詞系統</title>
 
-        /* Introduction */
-        .intro-box {
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            padding: 15px;
-            margin-bottom: 25px;
-            font-size: 10pt;
-        }
-        .intro-box strong {
-            color: #2c5282;
-        }
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-        /* Section Styling */
-        h2 {
-            font-size: 14pt;
-            color: #2c5282;
-            margin-top: 30px;
-            margin-bottom: 12px;
-            padding-left: 10px;
-            border-left: 5px solid #319795;
-            page-break-after: avoid;
-        }
-        
-        .meta-info {
-            font-size: 10pt;
-            font-style: italic;
-            color: #4a5568;
-            margin-bottom: 10px;
-            page-break-after: avoid;
-        }
-        .meta-info strong {
-            color: #dd6b20;
-            font-style: normal;
-        }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Microsoft JhengHei", sans-serif;
+      background: #f4f7fb;
+      color: #1e293b;
+      line-height: 1.8;
+    }
 
-        /* Prompt Box Styling */
-        .prompt-container {
-            background-color: #ffffff;
-            border: 1px solid #cbd5e0;
-            border-top: 3px solid #4a5568;
-            border-radius: 4px;
-            padding: 15px;
-            margin-bottom: 25px;
-            page-break-inside: avoid;
-        }
-        .prompt-header {
-            font-size: 9.5pt;
-            font-weight: bold;
-            color: #718096;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-            border-bottom: 1px dashed #e2e8f0;
-            padding-bottom: 4px;
-        }
-        .prompt-body {
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 10pt;
-            white-space: pre-wrap;
-            margin: 0;
-            color: #1a202c;
-            background-color: #f7fafc;
-            padding: 12px;
-            border-radius: 4px;
-            border: 1px solid #edf2f7;
-        }
-        
-        /* Footer / Tip Box Style */
-        .tip-box {
-            background-color: #ebf8ff;
-            border-left: 4px solid #3182ce;
-            padding: 12px 15px;
-            margin-top: 30px;
-            border-radius: 0 4px 4px 0;
-            page-break-inside: avoid;
-        }
-        .tip-box h3 {
-            margin: 0 0 6px 0;
-            font-size: 11pt;
-            color: #2b6cb0;
-        }
-        .tip-box p {
-            margin: 0;
-            font-size: 9.5pt;
-            color: #2d3748;
-        }
-    </style>
+    .hero {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      opacity: 0.9;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .intro {
+      background: white;
+      border-radius: 18px;
+      padding: 25px;
+      margin-bottom: 40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .section {
+      background: white;
+      border-radius: 18px;
+      padding: 30px;
+      margin-bottom: 35px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .section h2 {
+      margin-top: 0;
+      color: #1d4ed8;
+      font-size: 28px;
+    }
+
+    .meta {
+      background: #eff6ff;
+      padding: 12px 18px;
+      border-left: 5px solid #2563eb;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 15px;
+    }
+
+    .prompt-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+      overflow-x: auto;
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-size: 15px;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      border: none;
+      background: #2563eb;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .tip {
+      background: #dcfce7;
+      border-left: 5px solid #16a34a;
+      padding: 20px;
+      border-radius: 14px;
+      margin-top: 50px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .section h2 {
+        font-size: 24px;
+      }
+
+      .copy-btn {
+        position: static;
+        margin-bottom: 15px;
+        width: 100%;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-    <div class="header-banner">
-        <h1>
-              </h1>
-        <h1>
-              </h1>
-        <h1>
-              </h1>
-        <h1>
-              </h1>
-        <h1>
-              .</h1>
-        
-        <h1>AI 證照備考高效提示詞系統</h1>
-        <p>精準複製、即學即用 —— 讓 AI 成為你的專屬明星補習班名師</p>
+  <section class="hero">
+    <h1>AI 證照備考高效提示詞系統</h1>
+    <p>
+      精準複製、即學即用 —— 讓 AI 成為你的專屬明星補習班名師
+    </p>
+  </section>
+
+  <div class="container">
+
+    <div class="intro">
+      <h2>💡 使用說明</h2>
+      <p>
+        本系統核心設計在於利用 80/20 法則進行高效衝刺。
+        建議先準備：
+      </p>
+
+      <ul>
+        <li>考試簡章</li>
+        <li>官方教材大綱</li>
+        <li>歷屆考古題</li>
+      </ul>
+
+      <p>
+        接著把資料貼給 ChatGPT、Claude 或 Gemini，
+        再搭配以下提示詞使用即可。
+      </p>
     </div>
 
-    <div class="intro-box">
-        <strong>💡 使用說明：</strong> 本系統核心設計在於利用 <strong>80/20 法則</strong> 進行高效衝刺。使用前，建議先將您的「考試簡章」、「官方教材大綱」或「歷屆考古題」複製準備好。在與 ChatGPT、Claude 或 Gemini 對話時，先餵入資料，再依序複製下方提示詞即可。
-    </div>
+    <!-- 第一段 -->
 
-    <h2>第一步：濃縮範圍（抓出 20/80 法則的必考重點）</h2>
-    <div class="meta-info"><strong>⚡ 使用時機：</strong> 剛拿到厚厚一疊教材，不知道從哪裡開始讀、時間極度有限時。</div>
-    
-    <div class="prompt-container">
-        <div class="prompt-header">PROMPT COPY BLOCK</div>
-        <pre class="prompt-body">你現在是一位擁有10年經驗、精通[請輸入考試名稱，例如：iPAS AI應用企劃師]的明星補習班名師。
+    <div class="section">
+      <h2>第一步：濃縮範圍</h2>
+
+      <div class="meta">
+        ⚡ 適合剛開始準備、時間不夠時使用
+      </div>
+
+      <div class="prompt-box">
+        <button class="copy-btn" onclick="copyText('prompt1')">
+          一鍵複製
+        </button>
+
+<pre id="prompt1">你現在是一位擁有10年經驗、精通[請輸入考試名稱，例如：iPAS AI應用企劃師]的明星補習班名師。
+
 我目前距離考試只剩下 5 天，工作非常忙碌，只能抓出最核心的 20% 重點來應考。
 
 請針對我上方提供的教材大綱/資料，幫我執行以下任務：
-1. 篩選出最核心、出題機率最高的「前 5 大必考主題」。
-2. 針對這 5 大主題，用列點方式整理出「絕對會考的核心觀念」與「高頻關鍵字」。
-3. 幫我剔除掉不常考、或太過偏門的冷門章節，讓我直接放棄，不要浪費時間。</pre>
+
+1. 篩選出最核心、出題機率最高的「前 5 大必考主題」
+2. 整理出「絕對會考的核心觀念」
+3. 整理「高頻關鍵字」
+4. 幫我剔除冷門章節</pre>
+      </div>
     </div>
 
-    <h2>第二步：痛擊專有名詞（把天書變成小學生都懂的白話文）</h2>
-    <div class="meta-info"><strong>⚡ 使用時機：</strong> 讀到密密麻麻的技術專有名詞、法條或抽象理論，腦袋卡關打結時。</div>
-    
-    <div class="prompt-container">
-        <div class="prompt-header">PROMPT COPY BLOCK</div>
-        <pre class="prompt-body">你現在是一個擅長化繁為簡的教學專家。接下來我會輸入我看不懂的專業術語或技術名詞。
+    <!-- 第二段 -->
 
-請用以下格式解釋給我聽：
-1. 【一句話大白話】：用連小學生或阿嬤都能聽懂的日常比喻，解釋這個名詞的意思（絕對不要使用原本的專有名詞來解釋）。
-2. 【考試必背核心】：在考試中，看到什麼「關鍵特徵」或「關鍵字」，就代表答案是它？
-3. 【一針見血範例】：舉一個職場上或生活中的實際應用例子。
+    <div class="section">
+      <h2>第二步：痛擊專有名詞</h2>
 
-第一個要解釋的名詞是：[請輸入你想問的名詞，例如：生成式AI的溫度參數 Temperature / 權重]</pre>
+      <div class="meta">
+        ⚡ 適合看不懂專業術語時使用
+      </div>
+
+      <div class="prompt-box">
+        <button class="copy-btn" onclick="copyText('prompt2')">
+          一鍵複製
+        </button>
+
+<pre id="prompt2">你現在是一個擅長化繁為簡的教學專家。
+
+請用以下格式解釋：
+
+1.【一句話大白話】
+2.【考試必背核心】
+3.【生活範例】
+
+第一個要解釋的名詞是：
+[輸入專有名詞]</pre>
+      </div>
     </div>
 
-    <h2>第三步：考古題逆向工程（用錯題反向吸收）</h2>
-    <div class="meta-info"><strong>⚡ 使用時機：</strong> 開始寫考古題或模擬題，但懶得翻書找解析，想快速開竅時。</div>
-    
-    <div class="prompt-container">
-        <div class="prompt-header">PROMPT COPY BLOCK</div>
-        <pre class="prompt-body">我現在提供你幾題這個考試的考古題/模擬題。請不要只是給我標準答案，請幫我做「逆向拆解」：
+    <!-- 第三段 -->
 
-請針對每一題提供：
-1. 【正確答案與核心邏輯】：為什麼選這個？背後的關鍵判斷依據是什麼？
-2. 【陷阱選項拆解】：其他三個錯誤選項是故意要考什麼觀念？它們錯在哪裡？
-3. 【延伸考法預測】：如果下次出題老師要把這題改得更難，他可能會怎麼考？
+    <div class="section">
+      <h2>第三步：考古題逆向工程</h2>
+
+      <div class="meta">
+        ⚡ 適合刷題、模擬考時使用
+      </div>
+
+      <div class="prompt-box">
+        <button class="copy-btn" onclick="copyText('prompt3')">
+          一鍵複製
+        </button>
+
+<pre id="prompt3">我現在提供你幾題考古題。
+
+請不要只給答案。
+
+請幫我分析：
+
+1.【正確答案邏輯】
+2.【陷阱選項拆解】
+3.【延伸考法預測】
 
 題目如下：
-[貼上你的考古題]</pre>
+[貼上考古題]</pre>
+      </div>
     </div>
 
-    <div class="tip-box">
-        <h3>💡 影片主人的真心話（私訊回覆加分文案）</h3>
-        <p>這套提示詞最強的地方在於<strong>「強迫 AI 幫你做減法」</strong>！考證照不是要當學者，拿到分數、順利通關才是真的。建議先用第一步抓出範圍，卡關時用第二步解鎖名詞，最後 2 天瘋狂用第三步刷題。5 天過關真的不是神話！祝你順利通關！</p>
+    <div class="tip">
+      <h3>💬 真心建議</h3>
+
+      <p>
+        這套提示詞最強的地方，
+        是「強迫 AI 幫你做減法」。
+        考證照不是當學者，
+        而是高效率拿分。
+      </p>
     </div>
+
+  </div>
+
+  <footer>
+    © 2026 AI Prompt System
+  </footer>
+
+  <script>
+    function copyText(id) {
+      const text = document.getElementById(id).innerText;
+
+      navigator.clipboard.writeText(text);
+
+      alert("已複製提示詞！");
+    }
+  </script>
 
 </body>
 </html>
